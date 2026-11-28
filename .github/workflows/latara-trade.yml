@@ -4,8 +4,8 @@ on:
   schedule:
     # GitHub cron is UTC. Two slots cover both EST and EDT; Latara exits
     # immediately from whichever slot is wrong for the season.
-    - cron: "0 13 * * 1-5"
-    - cron: "0 14 * * 1-5"
+    - cron: "17 13 * * 1-5"
+    - cron: "17 14 * * 1-5"
   workflow_dispatch: {}
 
 permissions:

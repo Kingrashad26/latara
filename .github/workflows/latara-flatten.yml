@@ -3,8 +3,9 @@ name: Latara – backup flatten before the bell
 on:
   schedule:
     # ~3:50pm ET in both EST and EDT (the wrong slot exits on its own)
-    - cron: "50 19 * * 1-5"
-    - cron: "50 20 * * 1-5"
+    # Extra slots because GitHub sometimes skips scheduled runs.
+    - cron: "50,53,56 19 * * 1-5"
+    - cron: "50,53,56 20 * * 1-5"
   workflow_dispatch: {}
 
 jobs:

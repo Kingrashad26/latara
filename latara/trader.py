@@ -177,6 +177,15 @@ class Latara:
         if start > at(today, cfg.entry_cutoff):
             log.info("Past the entry cutoff – nothing to do.")
             return
+        # GitHub's timer is unreliable, so the workflow wakes Latara many times each
+        # morning. The first wake-up that gets here takes the day; the rest stand down.
+        marker = Path(os.getenv("LATARA_SESSION_MARKER", "journal/last_session.txt"))
+        if not cfg.dry_run:
+            if marker.exists() and marker.read_text().strip() == str(today):
+                log.info("Today's session already ran – standing down.")
+                return
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text(f"{today}\n")
 
         acct = self.tc.get_account()
         if acct.trading_blocked or acct.account_blocked:

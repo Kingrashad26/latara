@@ -2,10 +2,13 @@ name: Latara – trading day
 
 on:
   schedule:
-    # GitHub cron is UTC. Two slots cover both EST and EDT; Latara exits
-    # immediately from whichever slot is wrong for the season.
-    - cron: "17 13 * * 1-5"
-    - cron: "17 14 * * 1-5"
+    # GitHub cron is UTC and GitHub often runs scheduled jobs late or skips them,
+    # so Latara gets a wake-up call every 10 minutes from 8:00 to 10:50 ET (winter)
+    # / 9:00 to 11:50 ET (summer). The first one that lands near the open takes
+    # the day (journal/last_session.txt); every other one exits in seconds.
+    - cron: "4,14,24,34,44,54 13 * * 1-5"
+    - cron: "4,14,24,34,44,54 14 * * 1-5"
+    - cron: "4,14,24,34,44,54 15 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
@@ -23,6 +26,8 @@ jobs:
       HAS_MAIL: ${{ secrets.GMAIL_APP_PASSWORD != '' && secrets.LATARA_EMAIL != '' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Get the latest journal (so she knows if today's session already ran)
+        run: git pull --ff-only origin main || true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

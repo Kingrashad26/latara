@@ -1,64 +1,64 @@
 {
   "version": 1,
-  "updated": "2026-11-28 16:47:41.332353-05:00",
+  "updated": "2026-12-05 16:57:15.181215-05:00",
   "params": {
-    "atr_stop_frac": 0.1,
+    "atr_stop_frac": 0.15,
     "min_rel_volume": 1.0,
     "max_positions": 2,
     "breakeven_at_r": 0.0,
-    "require_spy_green": false,
+    "require_spy_green": true,
     "min_gap": 0.0,
-    "max_losers": 2,
-    "daily_loss_limit": 0.05
+    "max_losers": 1,
+    "daily_loss_limit": 0.02
   },
   "evidence": {
     "train_days": 37,
     "test_days": 16,
     "current_train": {
-      "trades": 58,
-      "win_rate": 0.06896551724137931,
-      "avg_r": -0.9091963747034212,
-      "return": -0.09322371930251205,
-      "green_days": 3,
+      "trades": 59,
+      "win_rate": 0.0847457627118644,
+      "avg_r": -0.7525726761952389,
+      "return": -0.06652679472380496,
+      "green_days": 4,
       "days": 37
     },
     "current_test": {
       "trades": 24,
-      "win_rate": 0.125,
-      "avg_r": -0.032678782392942245,
-      "return": 0.007567574010906908,
-      "green_days": 3,
+      "win_rate": 0.08333333333333333,
+      "avg_r": -0.6408160669588577,
+      "return": -0.04519595802631693,
+      "green_days": 2,
       "days": 16
     },
-    "candidates": 272,
+    "candidates": 308,
     "tested": 768,
     "best": {
-      "atr_stop_frac": 0.2,
-      "min_rel_volume": 2.0,
+      "atr_stop_frac": 0.15,
+      "min_rel_volume": 1.0,
       "max_positions": 2,
       "breakeven_at_r": 0.0,
-      "require_spy_green": false,
+      "require_spy_green": true,
       "min_gap": 0.0,
       "max_losers": 1,
       "daily_loss_limit": 0.02
     },
     "best_train": {
-      "trades": 26,
-      "win_rate": 0.19230769230769232,
-      "avg_r": 0.1311173384254326,
-      "return": 0.013592853211772837,
-      "green_days": 3,
+      "trades": 23,
+      "win_rate": 0.21739130434782608,
+      "avg_r": 0.10947099202461859,
+      "return": 0.028803710279931893,
+      "green_days": 4,
       "days": 37
     },
     "best_test": {
-      "trades": 11,
-      "win_rate": 0.2727272727272727,
-      "avg_r": 0.038549659889700646,
-      "return": 0.0005057499701335288,
-      "green_days": 2,
+      "trades": 9,
+      "win_rate": 0.3333333333333333,
+      "avg_r": 0.14725268386238557,
+      "return": 0.011928282213379937,
+      "green_days": 3,
       "days": 16
     },
-    "decision": "kept current rules (new idea didn't hold up on unseen weeks)"
+    "decision": "ADOPTED new rules (beat current rules on unseen recent weeks)"
   },
   "history": [
     {
@@ -99,6 +99,20 @@
         "min_gap": 0.0,
         "max_losers": 2,
         "daily_loss_limit": 0.05
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "ADOPTED new rules (beat current rules on unseen recent weeks)",
+      "params": {
+        "atr_stop_frac": 0.15,
+        "min_rel_volume": 1.0,
+        "max_positions": 2,
+        "breakeven_at_r": 0.0,
+        "require_spy_green": true,
+        "min_gap": 0.0,
+        "max_losers": 1,
+        "daily_loss_limit": 0.02
       }
     }
   ]
